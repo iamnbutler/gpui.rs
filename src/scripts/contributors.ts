@@ -1,52 +1,68 @@
-import type { Github } from "../types";
+/**
+ * Simple contributors loader for static site
+ * Imports pre-generated contributors.json file directly
+ */
 
-async function loadContributors(): Promise<void> {
+import contributorsData from "../contributors.json";
+
+interface ProcessedContributor {
+  login: string;
+  contributions: number;
+  avatar: string;
+}
+
+interface ContributorsData {
+  generated_at: string;
+  count: number;
+  contributors: ProcessedContributor[];
+}
+
+function loadContributors(): void {
   const container = document.getElementById("contributors");
   if (!container) return;
 
   try {
-    const response = await fetch(
-      "https://api.github.com/repos/zed-industries/zed/contributors?per_page=30",
-    );
+    const data = contributorsData as ContributorsData;
 
-    if (!response.ok) {
-      throw new Error(`HTTP error! status: ${response.status}`);
-    }
-
-    const contributors: Github.Contributors = await response.json();
-
+    // Clear container
     container.innerHTML = "";
 
-    contributors.forEach((contributor) => {
-      if (contributor.login && contributor.avatar_url && contributor.html_url) {
+    // Render each contributor
+    data.contributors.forEach((contributor) => {
+      if (contributor.login && contributor.avatar) {
         const link = document.createElement("a");
-        link.href = contributor.html_url;
-        link.title = contributor.login;
+        link.href = `https://github.com/${contributor.login}`;
+        link.title = `${contributor.login} (${contributor.contributions} contributions)`;
         link.target = "_blank";
         link.rel = "noopener noreferrer";
 
         const img = document.createElement("img");
-        img.src = contributor.avatar_url;
+        img.src = contributor.avatar;
         img.alt = contributor.login;
         img.className = "contributor";
         img.loading = "lazy";
+        img.width = 32;
+        img.height = 32;
 
         link.appendChild(img);
         container.appendChild(link);
       }
     });
+
+    // Optional: Log when data was generated
+    console.log(`Contributors loaded (generated: ${data.generated_at})`);
   } catch (error) {
     console.error("Failed to load contributors:", error);
     container.innerHTML =
-      '<p style="color: var(--text-dim); font-size: 0.875rem;">Contributors loading failed</p>';
+      '<p style="color: var(--text-dim); font-size: 0.875rem;">Unable to load contributors</p>';
   }
 }
 
 // Load contributors when DOM is ready
 if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", () => loadContributors());
+  document.addEventListener("DOMContentLoaded", loadContributors);
 } else {
-  void loadContributors();
+  loadContributors();
 }
 
 export {};
