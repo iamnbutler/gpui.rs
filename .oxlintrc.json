@@ -1,12 +1,12 @@
 {
-  "ignorePatterns": ["**/dist/**", "**/node_modules/**", "**/*.html"],
-  "categories": {
-    "correctness": "error",
-    "suspicious": "warn",
-    "perf": "warn"
-  },
-  "rules": {
-    "no-unused-vars": "warn",
-    "no-unused-expressions": ["error", { "allowShortCircuit": true }]
-  }
+	"ignorePatterns": ["**/dist/**", "**/node_modules/**", "**/*.html"],
+	"categories": {
+		"correctness": "error",
+		"suspicious": "warn",
+		"perf": "warn"
+	},
+	"rules": {
+		"no-unused-vars": "warn",
+		"no-unused-expressions": ["error", { "allowShortCircuit": true }]
+	}
 }
