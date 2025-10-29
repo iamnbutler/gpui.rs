@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>gpui - A fast, productive UI framework for Rust</title>
+        <link rel="stylesheet" href="styles.css" />
+    </head>
+    <body>
+        <div class="container">
+            <div class="grid">
+                <main>
+                    <div class="hero">
+                        <h1>gpui</h1>
+                        <h2>
+                            A fast, productive UI framework for Rust from the
+                            creators of
+                            <a href="https://zed.dev">Zed</a>.
+                        </h2>
+                        <a
+                            href="https://github.com/zed-industries/zed/tree/main/crates/gpui"
+                            class="get-started"
+                        >
+                            Get Started →
+                        </a>
+                    </div>
+
+                    <div class="content">
+                        <h2>Hello, World 🌎</h2>
+
+                        <div class="code-block">
+                            <pre>
+use gpui::{
+    div, prelude::*, px, rgb, size, App, Application, Bounds, Context, SharedString, Window,
+    WindowBounds, WindowOptions,
+};
+
+struct HelloWorld {
+    text: SharedString,
+}
+
+impl Render for HelloWorld {
+    fn render(&mut self, _window: &mut Window, _cx: &mut Context&lt;Self&gt;) -> impl IntoElement {
+        div()
+            .flex()
+            .flex_col()
+            .gap_3()
+            .bg(rgb(0x505050))
+            .size(px(500.0))
+            .justify_center()
+            .items_center()
+            .shadow_lg()
+            .border_1()
+            .border_color(rgb(0x0000ff))
+            .text_xl()
+            .text_color(rgb(0xffffff))
+            .child(format!("Hello, {}!", &self.text))
+            .child(
+                div()
+                    .flex()
+                    .gap_2()
+                    .child(div().size_8().bg(gpui::red()))
+                    .child(div().size_8().bg(gpui::green()))
+                    .child(div().size_8().bg(gpui::blue()))
+                    .child(div().size_8().bg(gpui::yellow()))
+                    .child(div().size_8().bg(gpui::black()))
+                    .child(div().size_8().bg(gpui::white())),
+            )
+    }
+}
+
+fn main() {
+    Application::new().run(|cx: &mut App| {
+        let bounds = Bounds::centered(None, size(px(500.), px(500.0)), cx);
+        cx.open_window(
+            WindowOptions {
+                window_bounds: Some(WindowBounds::Windowed(bounds)),
+                ..Default::default()
+            },
+            |_, cx| {
+                cx.new(|_| HelloWorld {
+                    text: "World".into(),
+                })
+            },
+        )
+        .unwrap();
+    });
+}</pre
+                            >
+                        </div>
+
+                        <p>
+                            Today, it's Zed's UI framework. Tomorrow, it's
+                            yours!
+                        </p>
+                        <p>We'd love your help making that happen.</p>
+
+                        <h2>Docs</h2>
+                        <table>
+                            <tr>
+                                <td>
+                                    <a
+                                        href="https://github.com/zed-industries/zed/blob/main/crates/gpui/README.md"
+                                        >gpui – README</a
+                                    >
+                                </td>
+                                <td>Intro to gpui (gpui's README)</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <a
+                                        href="https://github.com/zed-industries/zed/blob/main/crates/gpui/src/gpui.rs"
+                                        >gpui – gpui.rs</a
+                                    >
+                                </td>
+                                <td>
+                                    Core functionality and API of gpui (gpui's
+                                    crate root)
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <a
+                                        href="https://github.com/zed-industries/zed/blob/main/crates/gpui/docs/contexts.md"
+                                        >Contexts</a
+                                    >
+                                </td>
+                                <td>
+                                    Explanation of different contexts in gpui
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <a
+                                        href="https://github.com/zed-industries/zed/blob/main/crates/gpui/docs/key_dispatch.md"
+                                        >Key Dispatch</a
+                                    >
+                                </td>
+                                <td>
+                                    Details on key event dispatching in gpui
+                                </td>
+                            </tr>
+                        </table>
+
+                        <p>
+                            Further docs & examples can be found throughout
+                            <a
+                                href="https://github.com/zed-industries/zed/tree/main/crates"
+                                >Zed's crates</a
+                            >, and in Zed's
+                            <a
+                                href="https://github.com/zed-industries/zed/tree/main/crates/ui/src"
+                                >ui crate</a
+                            >.
+                        </p>
+
+                        <h2>Examples</h2>
+                        <table>
+                            <tr>
+                                <td>
+                                    <a
+                                        href="https://github.com/zed-industries/zed/tree/main/crates/gpui/examples/hello_world.rs"
+                                        >Hello World</a
+                                    >
+                                </td>
+                                <td>The basic "Hello, World!" example</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <a
+                                        href="https://github.com/zed-industries/zed/tree/main/crates/gpui/examples/animation.rs"
+                                        >Animation</a
+                                    >
+                                </td>
+                                <td>Rotating SVG animation</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <a
+                                        href="https://github.com/zed-industries/zed/tree/main/crates/gpui/examples/gif_viewer.rs"
+                                        >GIF Viewer</a
+                                    >
+                                </td>
+                                <td>GIF image in a window</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <a
+                                        href="https://github.com/zed-industries/zed/tree/main/crates/gpui/examples/image/image.rs"
+                                        >Image</a
+                                    >
+                                </td>
+                                <td>Loading and displaying images</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <a
+                                        href="https://github.com/zed-industries/zed/tree/main/crates/gpui/examples/input.rs"
+                                        >Input</a
+                                    >
+                                </td>
+                                <td>Basic text input field</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <a
+                                        href="https://github.com/zed-industries/zed/tree/main/crates/gpui/examples/opacity.rs"
+                                        >Opacity</a
+                                    >
+                                </td>
+                                <td>Changing opacity with animations</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <a
+                                        href="https://github.com/zed-industries/zed/tree/main/crates/gpui/examples/set_menus.rs"
+                                        >Set Menus</a
+                                    >
+                                </td>
+                                <td>Application menus creation and usage</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <a
+                                        href="https://github.com/zed-industries/zed/tree/main/crates/gpui/examples/shadow.rs"
+                                        >Shadow</a
+                                    >
+                                </td>
+                                <td>Element with shadow</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <a
+                                        href="https://github.com/zed-industries/zed/tree/main/crates/gpui/examples/svg/svg.rs"
+                                        >SVG</a
+                                    >
+                                </td>
+                                <td>SVG images with different colors</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <a
+                                        href="https://github.com/zed-industries/zed/tree/main/crates/gpui/examples/text_wrapper.rs"
+                                        >Text Wrapper</a
+                                    >
+                                </td>
+                                <td>Text wrapping techniques</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <a
+                                        href="https://github.com/zed-industries/zed/tree/main/crates/gpui/examples/uniform_list.rs"
+                                        >Uniform List</a
+                                    >
+                                </td>
+                                <td>
+                                    Optimized scrollable list using uniform
+                                    heights
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <a
+                                        href="https://github.com/zed-industries/zed/tree/main/crates/gpui/examples/window_positioning.rs"
+                                        >Window Positioning</a
+                                    >
+                                </td>
+                                <td>Window positioning techniques</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <a
+                                        href="https://github.com/zed-industries/zed/tree/main/crates/gpui/examples/window_shadow.rs"
+                                        >Window Shadow</a
+                                    >
+                                </td>
+                                <td>Custom window shadows and resizing</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <a
+                                        href="https://github.com/zed-industries/zed/tree/main/crates/gpui/examples/window.rs"
+                                        >Window</a
+                                    >
+                                </td>
+                                <td>Window types and operations</td>
+                            </tr>
+                        </table>
+                    </div>
+                </main>
+
+                <!-- Sidebar -->
+                <aside class="sidebar">
+                    <div>
+                        <h2>gpui is made possible by</h2>
+                        <div class="contributors" id="contributors">
+                            <!-- Contributors will be loaded here -->
+                        </div>
+                        <a
+                            href="https://github.com/zed-industries/zed/blob/main/CONTRIBUTING.md"
+                            class="link-arrow"
+                        >
+                            How to contribute →
+                        </a>
+                    </div>
+
+                    <div>
+                        <h2>Contributing to gpui</h2>
+                        <p>
+                            gpui is an open source project. We welcome
+                            contributions, but for the near future gpui is tied
+                            to
+                            <a href="https://zed.dev/">Zed</a>, so contributions
+                            will need to be made there and kept in sync with it.
+                        </p>
+                    </div>
+                </aside>
+            </div>
+        </div>
+
+        <script src="script.js"></script>
+    </body>
+</html>

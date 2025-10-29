@@ -1,7 +1,14 @@
-# GPUI
+# gpui.rs
 
-## Running locally
+## Development
 
-- Link the project with Vercel: `pnpm dlx vercel link`
-- Pull down env variables from Vercel: `pnpm dlx vercel env pull`
-- Then, run the project with: `pnpm dev`
+1. Install Bun
+
+2.
+
+```bash
+bun i
+bun run dev
+```
+
+Then open http://localhost:3000
