@@ -206,8 +206,8 @@ async function main() {
       contributors: contributors,
     };
 
-    // Save to src/contributors.json
-    const outputPath = "./src/contributors.json";
+    // Save to src/fixtures/contributors.json
+    const outputPath = "./src/fixtures/contributors.json";
     await Bun.write(outputPath, JSON.stringify(output, null, 2));
 
     console.log(

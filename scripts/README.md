@@ -63,6 +63,58 @@ export GITHUB_TOKEN=ghp_your_token_here
 - Sorts contributors by number of contributions (descending)
 - Avatars are fetched at 64x64 pixels for retina display support
 
+## Examples Script (`update-examples.ts`)
+
+Fetches and processes GPUI examples from the `crates/gpui/examples` directory in the Zed repository.
+
+### Usage
+
+```bash
+# Basic usage
+bun run update-examples
+
+# With GitHub token for higher rate limits (recommended)
+GITHUB_TOKEN=your_github_token bun run update-examples
+```
+
+### What it does
+
+1. **Fetches examples list**: Uses GitHub's Contents API to get all files in the examples directory
+2. **Processes each example**: Extracts metadata from each `.rs` file
+3. **Extracts descriptions**: Attempts to parse doc comments from the source files
+4. **Generates output**: Creates `src/fixtures/examples.json` with structured example data
+
+### Output Format
+
+The script generates `src/fixtures/examples.json` with the following structure:
+
+```json
+{
+  "generated_at": "2024-10-29T20:38:00.000Z",
+  "repository": "zed-industries/zed",
+  "path": "crates/gpui/examples",
+  "count": 30,
+  "examples": [
+    {
+      "name": "hello_world",
+      "filename": "hello_world.rs",
+      "title": "Hello World",
+      "description": "The basic \"Hello, World!\" example",
+      "url": "https://github.com/zed-industries/zed/blob/main/crates/gpui/examples/hello_world.rs"
+    }
+  ]
+}
+```
+
+### Implementation Details
+
+- Fetches example files from GitHub API
+- Automatically generates titles from filenames (snake_case to Title Case)
+- Attempts to extract descriptions from doc comments in the source files
+- Falls back to predefined descriptions for known examples
+- Sorts examples alphabetically by title
+- Links directly to the source files on GitHub
+
 ## Build Script (`build.ts`)
 
 Builds the static site for GitHub Pages deployment.
@@ -90,13 +142,17 @@ bun run scripts/build.ts
 The following npm scripts are available:
 
 - `bun run update-contributors` - Update the GPUI contributors list
-- `bun run build` - Build the site (includes updating contributors)
+- `bun run update-examples` - Update the GPUI examples list
+- `bun run build` - Build the site (includes updating contributors and examples)
 - `bun run dev` - Start development server
 - `bun run preview` - Preview the built site
 
 ## Notes
 
 - Contributors data is embedded as base64 to avoid external image requests
-- The script focuses specifically on GPUI contributions, not the entire Zed project
-- File size is typically 500KB-1MB depending on the number of contributors
-- The frontend automatically displays contribution badges for users with 25+ contributions
+- Examples data is fetched directly from the Zed repository's examples directory
+- Both data files are stored in `src/fixtures/` for organization
+- The scripts focus specifically on GPUI-related content from the Zed repository
+- Contributors file size is typically 500KB-1MB depending on the number of contributors
+- Examples file is much smaller (typically 5-10KB)
+- The frontend dynamically loads both datasets on page load

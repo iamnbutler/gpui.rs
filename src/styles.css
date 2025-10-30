@@ -119,6 +119,13 @@ body {
     margin-bottom: 4rem;
 }
 
+.hero h1 {
+    font-size: 2rem;
+    font-weight: 300;
+    margin-bottom: 1.5rem;
+    color: var(--text-primary);
+}
+
 .hero h2 {
     font-size: 1.125rem;
     font-weight: 400;
@@ -333,6 +340,10 @@ td a:hover {
 @media (max-width: 768px) {
     .container {
         padding: 1rem;
+    }
+
+    .hero h1 {
+        font-size: 1.75rem;
     }
 
     .code-block {

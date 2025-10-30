@@ -3,7 +3,7 @@
  * Imports pre-generated contributors.json file with GPUI-specific contributors
  */
 
-import contributorsData from "../contributors.json";
+import contributorsData from "../fixtures/contributors.json";
 
 interface ProcessedContributor {
   login: string;

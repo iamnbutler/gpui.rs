@@ -1,0 +1,214 @@
+{
+  "generated_at": "2025-10-30T01:09:36.589Z",
+  "repository": "zed-industries/zed",
+  "path": "crates/gpui/examples",
+  "count": 29,
+  "ignored_examples": [
+    "ownership_post"
+  ],
+  "examples": [
+    {
+      "name": "animation",
+      "filename": "animation.rs",
+      "title": "Animation",
+      "description": "Create a rotating SVG animation with easing and bounce effects",
+      "url": "https://github.com/zed-industries/zed/blob/main/crates/gpui/examples/animation.rs"
+    },
+    {
+      "name": "data_table",
+      "filename": "data_table.rs",
+      "title": "Data Table",
+      "description": "Build a high-performance virtual scrolling data table with dynamic content",
+      "url": "https://github.com/zed-industries/zed/blob/main/crates/gpui/examples/data_table.rs"
+    },
+    {
+      "name": "drag_drop",
+      "filename": "drag_drop.rs",
+      "title": "Drag Drop",
+      "description": "Implement drag and drop interactions with interactive UI elements",
+      "url": "https://github.com/zed-industries/zed/blob/main/crates/gpui/examples/drag_drop.rs"
+    },
+    {
+      "name": "focus_visible",
+      "filename": "focus_visible.rs",
+      "title": "Focus Visible",
+      "description": "Control focus styles with keyboard and mouse interactions",
+      "url": "https://github.com/zed-industries/zed/blob/main/crates/gpui/examples/focus_visible.rs"
+    },
+    {
+      "name": "gif_viewer",
+      "filename": "gif_viewer.rs",
+      "title": "Gif Viewer",
+      "description": "Load and display animated GIFs with full-window rendering",
+      "url": "https://github.com/zed-industries/zed/blob/main/crates/gpui/examples/gif_viewer.rs"
+    },
+    {
+      "name": "gradient",
+      "filename": "gradient.rs",
+      "title": "Gradient",
+      "description": "Create linear gradients with color transitions and color space switching",
+      "url": "https://github.com/zed-industries/zed/blob/main/crates/gpui/examples/gradient.rs"
+    },
+    {
+      "name": "grid_layout",
+      "filename": "grid_layout.rs",
+      "title": "Grid Layout",
+      "description": "Create a responsive grid layout with multiple sections and columns",
+      "url": "https://github.com/zed-industries/zed/blob/main/crates/gpui/examples/grid_layout.rs"
+    },
+    {
+      "name": "hello_world",
+      "filename": "hello_world.rs",
+      "title": "Hello World",
+      "description": "Create a basic GPUI window with styled text and colored elements",
+      "url": "https://github.com/zed-industries/zed/blob/main/crates/gpui/examples/hello_world.rs"
+    },
+    {
+      "name": "image_gallery",
+      "filename": "image_gallery.rs",
+      "title": "Image Gallery",
+      "description": "Manage image caching with manual and automatic cache strategies",
+      "url": "https://github.com/zed-industries/zed/blob/main/crates/gpui/examples/image_gallery.rs"
+    },
+    {
+      "name": "image_loading",
+      "filename": "image_loading.rs",
+      "title": "Image Loading",
+      "description": "Load and manage images with custom loading and fallback states",
+      "url": "https://github.com/zed-industries/zed/blob/main/crates/gpui/examples/image_loading.rs"
+    },
+    {
+      "name": "input",
+      "filename": "input.rs",
+      "title": "Input",
+      "description": "Learn text input handling with advanced selection and editing features",
+      "url": "https://github.com/zed-industries/zed/blob/main/crates/gpui/examples/input.rs"
+    },
+    {
+      "name": "layer_shell",
+      "filename": "layer_shell.rs",
+      "title": "Layer Shell",
+      "description": "Create a Wayland layer shell window with a dynamic time display",
+      "url": "https://github.com/zed-industries/zed/blob/main/crates/gpui/examples/layer_shell.rs"
+    },
+    {
+      "name": "on_window_close_quit",
+      "filename": "on_window_close_quit.rs",
+      "title": "On Window Close Quit",
+      "description": "Quit the application when all windows are closed using keyboard shortcuts",
+      "url": "https://github.com/zed-industries/zed/blob/main/crates/gpui/examples/on_window_close_quit.rs"
+    },
+    {
+      "name": "opacity",
+      "filename": "opacity.rs",
+      "title": "Opacity",
+      "description": "Animate UI elements with opacity transitions and interactive effects",
+      "url": "https://github.com/zed-industries/zed/blob/main/crates/gpui/examples/opacity.rs"
+    },
+    {
+      "name": "painting",
+      "filename": "painting.rs",
+      "title": "Painting",
+      "description": "Create interactive drawing canvas with line drawing and styling options",
+      "url": "https://github.com/zed-industries/zed/blob/main/crates/gpui/examples/painting.rs"
+    },
+    {
+      "name": "paths_bench",
+      "filename": "paths_bench.rs",
+      "title": "Paths Bench",
+      "description": "Create animated star graphics with custom path rendering and gradients",
+      "url": "https://github.com/zed-industries/zed/blob/main/crates/gpui/examples/paths_bench.rs"
+    },
+    {
+      "name": "pattern",
+      "filename": "pattern.rs",
+      "title": "Pattern",
+      "description": "Create slash patterns and linear gradients with GPUI styling",
+      "url": "https://github.com/zed-industries/zed/blob/main/crates/gpui/examples/pattern.rs"
+    },
+    {
+      "name": "scrollable",
+      "filename": "scrollable.rs",
+      "title": "Scrollable",
+      "description": "Create nested scrollable layouts with vertical and horizontal scrolling",
+      "url": "https://github.com/zed-industries/zed/blob/main/crates/gpui/examples/scrollable.rs"
+    },
+    {
+      "name": "set_menus",
+      "filename": "set_menus.rs",
+      "title": "Set Menus",
+      "description": "Create custom application menus with system-specific menu items",
+      "url": "https://github.com/zed-industries/zed/blob/main/crates/gpui/examples/set_menus.rs"
+    },
+    {
+      "name": "shadow",
+      "filename": "shadow.rs",
+      "title": "Shadow",
+      "description": "Create custom box shadows with various styles, shapes, and effects",
+      "url": "https://github.com/zed-industries/zed/blob/main/crates/gpui/examples/shadow.rs"
+    },
+    {
+      "name": "tab_stop",
+      "filename": "tab_stop.rs",
+      "title": "Tab Stop",
+      "description": "Implement tab navigation and focus management with custom tab stops",
+      "url": "https://github.com/zed-industries/zed/blob/main/crates/gpui/examples/tab_stop.rs"
+    },
+    {
+      "name": "text",
+      "filename": "text.rs",
+      "title": "Text",
+      "description": "Explore typography scaling and character rendering with GPUI",
+      "url": "https://github.com/zed-industries/zed/blob/main/crates/gpui/examples/text.rs"
+    },
+    {
+      "name": "text_layout",
+      "filename": "text_layout.rs",
+      "title": "Text Layout",
+      "description": "Control text alignment, styling, and layout with GPUI's rendering methods",
+      "url": "https://github.com/zed-industries/zed/blob/main/crates/gpui/examples/text_layout.rs"
+    },
+    {
+      "name": "text_wrapper",
+      "filename": "text_wrapper.rs",
+      "title": "Text Wrapper",
+      "description": "Implement text wrapping, truncation, and overflow techniques in GPUI layouts",
+      "url": "https://github.com/zed-industries/zed/blob/main/crates/gpui/examples/text_wrapper.rs"
+    },
+    {
+      "name": "tree",
+      "filename": "tree.rs",
+      "title": "Tree",
+      "description": "Create a deeply nested div hierarchy with dynamic color cycling",
+      "url": "https://github.com/zed-industries/zed/blob/main/crates/gpui/examples/tree.rs"
+    },
+    {
+      "name": "uniform_list",
+      "filename": "uniform_list.rs",
+      "title": "Uniform List",
+      "description": "Create a scrollable list with efficient rendering and item interactions",
+      "url": "https://github.com/zed-industries/zed/blob/main/crates/gpui/examples/uniform_list.rs"
+    },
+    {
+      "name": "window",
+      "filename": "window.rs",
+      "title": "Window",
+      "description": "Create and customize windows with various styles and interactions",
+      "url": "https://github.com/zed-industries/zed/blob/main/crates/gpui/examples/window.rs"
+    },
+    {
+      "name": "window_positioning",
+      "filename": "window_positioning.rs",
+      "title": "Window Positioning",
+      "description": "Position windows precisely across multiple displays and screen regions",
+      "url": "https://github.com/zed-industries/zed/blob/main/crates/gpui/examples/window_positioning.rs"
+    },
+    {
+      "name": "window_shadow",
+      "filename": "window_shadow.rs",
+      "title": "Window Shadow",
+      "description": "Create a custom window with resizable edges and shadow effects",
+      "url": "https://github.com/zed-industries/zed/blob/main/crates/gpui/examples/window_shadow.rs"
+    }
+  ]
+}
