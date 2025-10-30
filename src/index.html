@@ -8,10 +8,20 @@
     </head>
     <body>
         <div class="container">
-            <div class="grid">
-                <main>
+            <div class="grid-layout">
+                <!-- Left header -->
+                <header class="left-header">
+                    <h1>gpui</h1>
+                </header>
+
+                <!-- Right header -->
+                <header class="right-header">
+                    <h2>Contributors</h2>
+                </header>
+
+                <!-- Left content -->
+                <main class="left-content">
                     <div class="hero">
-                        <h1>gpui</h1>
                         <h2>
                             A fast, productive UI framework for Rust from the
                             creators of
@@ -289,10 +299,13 @@ fn main() {
                     </div>
                 </main>
 
-                <!-- Sidebar -->
-                <aside class="sidebar">
-                    <div>
-                        <h2>gpui is made possible by</h2>
+                <!-- Right content -->
+                <aside class="right-content">
+                    <div class="contributors-section">
+                        <p class="contributors-subtitle">
+                            Contributors to <code>crates/gpui</code> in the Zed
+                            repository
+                        </p>
                         <div class="contributors" id="contributors">
                             <!-- Contributors will be loaded here -->
                         </div>
@@ -304,8 +317,8 @@ fn main() {
                         </a>
                     </div>
 
-                    <div>
-                        <h2>Contributing to gpui</h2>
+                    <div class="contributing-section">
+                        <h3>Contributing to gpui</h3>
                         <p>
                             gpui is an open source project. We welcome
                             contributions, but for the near future gpui is tied

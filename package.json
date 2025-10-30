@@ -4,8 +4,8 @@
   "description": "A fast, productive UI framework for Rust",
   "scripts": {
     "dev": "bun ./src/index.html --console",
-    "build": "bun run update-contributors && bun run build.ts",
-    "update-contributors": "bun run update-contributors.ts",
+    "build": "bun run update-contributors && bun run scripts/build.ts",
+    "update-contributors": "bun run scripts/update-contributors.ts",
     "preview": "bunx serve dist",
     "format": "dprint fmt",
     "format:check": "dprint check",

@@ -1,6 +1,6 @@
 /**
- * Simple contributors loader for static site
- * Imports pre-generated contributors.json file directly
+ * GPUI contributors loader for static site
+ * Imports pre-generated contributors.json file with GPUI-specific contributors
  */
 
 import contributorsData from "../contributors.json";
@@ -13,6 +13,7 @@ interface ProcessedContributor {
 
 interface ContributorsData {
   generated_at: string;
+  path?: string;
   count: number;
   contributors: ProcessedContributor[];
 }
